@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0a0e14">
+<meta name="description" content="جدول مذاكرة كورس الروبوتات في 5 أيام — خطة تفاعلية مع متابعة التقدّم.">
+<title>خطة 5 أيام — كورس الروبوتات 🤖</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0e14; --bg2:#0d1320; --card:#0f1826; --card2:#131c2c;
+    --border:#243149; --border2:#2e3d59; --txt:#eef3fb; --muted:#94a3b8;
+    --accent:#5e8bff; --accent2:#3fe0a0; --gold:#ffce4d; --pink:#ff7bc4; --purple:#b07cff;
+    --glow:0 0 0 1px rgba(94,139,255,.15), 0 8px 30px -8px rgba(94,139,255,.25);
+    --shadow:0 10px 40px -12px rgba(0,0,0,.7); --r:18px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Cairo',system-ui,Tahoma,sans-serif;color:var(--txt);
+    line-height:1.85;font-size:clamp(15px,1.5vw,16.5px);
+    background:
+      radial-gradient(1200px 600px at 80% -10%, #1b3a6b40, transparent 60%),
+      radial-gradient(1000px 600px at 0% 10%, #134a3a40, transparent 55%),
+      linear-gradient(180deg,var(--bg),var(--bg2));
+    background-attachment:fixed;min-height:100vh;overflow-x:hidden;padding-bottom:40px}
+  ::selection{background:var(--accent);color:#04101f}
+  header{position:relative;text-align:center;padding:clamp(40px,8vw,72px) 20px clamp(24px,4vw,40px);overflow:hidden}
+  header::before{content:"";position:absolute;inset:0;z-index:-1;
+    background:radial-gradient(600px 300px at 50% 0%, #2563eb33, transparent 70%),
+      conic-gradient(from 180deg at 50% 0%, #5e8bff10, #3fe0a010, #b07cff10, #5e8bff10);
+    animation:spin 24s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .hero-badge{display:inline-flex;align-items:center;gap:7px;font-size:.78rem;font-weight:700;
+    color:var(--accent2);background:#3fe0a015;border:1px solid #3fe0a040;
+    padding:5px 16px;border-radius:999px;margin-bottom:16px}
+  .hero-badge::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent2);
+    box-shadow:0 0 10px var(--accent2);animation:pulse 1.8s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+  header h1{font-size:clamp(1.7rem,5.5vw,3rem);font-weight:900;line-height:1.2;margin-bottom:10px;
+    background:linear-gradient(110deg,#7aa7ff 10%,#3fe0a0 55%,#b07cff 90%);background-size:200% auto;
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+    animation:shine 6s linear infinite;filter:drop-shadow(0 4px 24px rgba(94,139,255,.35))}
+  @keyframes shine{to{background-position:200% center}}
+  header p{color:var(--muted);font-size:clamp(.9rem,2.4vw,1.1rem);max-width:560px;margin:0 auto}
+  .wrap{max-width:880px;margin:0 auto;padding:clamp(14px,3vw,24px)}
+  /* overall progress */
+  .overall{background:var(--card);border:1px solid var(--border);border-radius:var(--r);
+    padding:20px 22px;margin:8px 0 28px;box-shadow:var(--shadow);position:sticky;top:12px;z-index:40;
+    backdrop-filter:blur(12px)}
+  .overall-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px}
+  .overall-top h2{font-size:1.05rem;font-weight:700;display:flex;align-items:center;gap:8px}
+  .overall-pct{font-size:1.4rem;font-weight:900;color:var(--accent2)}
+  .bar{height:12px;background:#1a2538;border-radius:999px;overflow:hidden;position:relative}
+  .bar-fill{height:100%;width:0%;border-radius:999px;
+    background:linear-gradient(90deg,var(--accent),var(--accent2));
+    box-shadow:0 0 14px var(--accent);transition:width .5s cubic-bezier(.2,.7,.2,1)}
+  .overall-sub{font-size:.82rem;color:var(--muted);margin-top:8px;text-align:center}
+  .reset-btn{background:none;border:1px solid var(--border2);color:var(--muted);font-family:inherit;
+    font-size:.74rem;padding:4px 12px;border-radius:8px;cursor:pointer;transition:.2s}
+  .reset-btn:hover{color:var(--pink);border-color:var(--pink)}
+  /* day card */
+  .day{background:var(--card);border:1px solid var(--border);border-radius:var(--r);
+    margin:16px 0;box-shadow:var(--shadow);overflow:hidden;transition:.3s;border-right:4px solid var(--accent)}
+  .day.done{border-right-color:var(--accent2);opacity:.92}
+  .day-head{padding:18px 20px;cursor:pointer;display:flex;align-items:center;gap:14px;
+    transition:.2s;user-select:none}
+  .day-head:hover{background:#5e8bff0d}
+  .day-num{flex-shrink:0;width:46px;height:46px;border-radius:14px;display:flex;align-items:center;
+    justify-content:center;font-weight:900;font-size:1.1rem;color:#04101f;
+    background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:0 4px 14px -4px var(--accent)}
+  .day.done .day-num{background:linear-gradient(135deg,var(--accent2),#2bbf85)}
+  .day-info{flex:1;min-width:0}
+  .day-info h3{font-size:clamp(1rem,3vw,1.18rem);font-weight:800;margin-bottom:2px}
+  .day-info .meta{font-size:.8rem;color:var(--muted)}
+  .day-progress{flex-shrink:0;text-align:left;font-size:.78rem;color:var(--muted);min-width:60px}
+  .day-progress b{display:block;font-size:1.1rem;font-weight:900;color:var(--accent2)}
+  .chevron{flex-shrink:0;color:var(--accent);font-size:1.3rem;transition:.3s}
+  .day.open .chevron{transform:rotate(180deg)}
+  .day-body{max-height:0;overflow:hidden;transition:max-height .4s ease}
+  .day-inner{padding:0 20px 20px}
+  .goal{background:#3fe0a012;border:1px solid #3fe0a035;border-radius:12px;padding:10px 14px;
+    margin-bottom:14px;font-size:.88rem;border-right:3px solid var(--accent2)}
+  .unit-label{font-size:.82rem;font-weight:700;color:var(--accent);margin:14px 0 8px;
+    display:flex;align-items:center;gap:6px}
+  .lesson{display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:11px;
+    background:var(--card2);border:1px solid var(--border);margin:6px 0;cursor:pointer;transition:.2s}
+  .lesson:hover{border-color:var(--accent);background:#5e8bff10}
+  .lesson.checked{border-color:#3fe0a040;background:#3fe0a00d}
+  .lesson.checked .lesson-txt{color:var(--muted);text-decoration:line-through}
+  .cbox{flex-shrink:0;width:24px;height:24px;border-radius:7px;border:2px solid var(--border2);
+    display:flex;align-items:center;justify-content:center;transition:.2s;font-size:.9rem}
+  .lesson.checked .cbox{background:var(--accent2);border-color:var(--accent2);color:#04101f}
+  .lesson-id{flex-shrink:0;font-weight:700;color:var(--accent);font-size:.85rem;min-width:30px}
+  .lesson-txt{font-size:.92rem;transition:.2s}
+  footer{text-align:center;color:var(--muted);padding:30px 20px;font-size:.85rem;margin-top:20px}
+  footer b{color:var(--accent2)}
+  .tips{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:20px 22px;
+    margin:24px 0;box-shadow:var(--shadow)}
+  .tips h3{font-size:1.05rem;font-weight:800;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+  .tips ul{list-style:none}
+  .tips li{padding:7px 0;padding-right:26px;position:relative;font-size:.9rem;border-bottom:1px dashed var(--border)}
+  .tips li:last-child{border:none}
+  .tips li::before{content:"💡";position:absolute;right:0}
+  /* celebration */
+  #celebrate{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;
+    background:rgba(10,14,20,.85);backdrop-filter:blur(8px);text-align:center;padding:20px}
+  #celebrate.show{display:flex}
+  .celebrate-box{background:var(--card);border:1px solid var(--accent2);border-radius:24px;
+    padding:40px 32px;max-width:420px;box-shadow:0 0 60px -10px var(--accent2);animation:pop .5s}
+  @keyframes pop{from{transform:scale(.8);opacity:0}to{transform:scale(1);opacity:1}}
+  .celebrate-box h2{font-size:1.8rem;font-weight:900;margin-bottom:10px;color:var(--accent2)}
+  .celebrate-box p{color:var(--muted);margin-bottom:20px}
+  .celebrate-box button{background:linear-gradient(90deg,var(--accent),var(--accent2));color:#04101f;
+    border:none;padding:12px 28px;border-radius:12px;font-weight:800;font-family:inherit;cursor:pointer;font-size:1rem}
+  @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <span class="hero-badge">خطة مذاكرة تفاعلية</span>
+  <h1>🤖 خطة الـ 5 أيام</h1>
+  <p>كورس الروبوتات (Arduino × ESP32) — 54 درس · علّم كل درس تخلّصه وتابع تقدّمك</p>
+</header>
+
+<div class="wrap">
+
+  <div class="overall">
+    <div class="overall-top">
+      <h2>📊 تقدّمك الكلي</h2>
+      <div style="display:flex;align-items:center;gap:12px">
+        <span class="overall-pct" id="pct">0%</span>
+        <button class="reset-btn" onclick="resetAll()">تصفير 🔄</button>
+      </div>
+    </div>
+    <div class="bar"><div class="bar-fill" id="barFill"></div></div>
+    <div class="overall-sub" id="sub">0 من 54 درس</div>
+  </div>
+
+  <div id="days"></div>
+
+  <div class="tips">
+    <h3>💪 نصايح تخلّيك تخلّص فعلاً</h3>
+    <ul>
+      <li><b>Pomodoro:</b> 50 دقيقة مذاكرة + 10 راحة</li>
+      <li><b>حل كل اختبار</b> — هو اللي بيثبّت المعلومة في دماغك</li>
+      <li>متعلقش في درس صعب — علّمه وكمّل وارجعله بعدين</li>
+      <li><b>يوم 1 و 5 أهم يومين</b> (الأساس الكهربي + PID) — ركّز فيهم</li>
+      <li>لو يوم فات منك، وزّعه على اللي بعده — متأجلش الكورس كله</li>
+    </ul>
+  </div>
+
+</div>
+
+<footer>
+  صُنع بـ 🤖 لمحمود نجيب · خطة كورس الروبوتات<br>
+  <span style="font-size:.78rem">تقدّمك بيتحفظ تلقائياً على جهازك</span>
+</footer>
+
+<div id="celebrate">
+  <div class="celebrate-box">
+    <div style="font-size:3rem">🏆🎉</div>
+    <h2>مبروك يا وحش!</h2>
+    <p>خلّصت كل الـ 54 درس في كورس الروبوتات! دلوقتي إنت جاهز تبني مشاريعك بنفسك. 🚀</p>
+    <button onclick="document.getElementById('celebrate').classList.remove('show')">يلا نبني روبوت 🤖</button>
+  </div>
+</div>
+
+<script>
+const PLAN=[
+  {day:1,title:"الأساس الكهربي",meta:"الوحدة 1 + 2 · 14 درس · أهم يوم",goal:"تفهم الكهرباء والطاقة كويس جداً — الأساس اللي عليه كل حاجة.",groups:[
+    {unit:"⚡ الوحدة 1 — أساسيات الإلكترونيات",lessons:[
+      ["1.1","قانون أوم (الفولت/التيار/المقاومة)"],["1.2","القدرة والطاقة والاستهلاك"],
+      ["1.3","قراءة الأفوميتر"],["1.4","المقاومات وكود الألوان"],
+      ["1.5","الـ LED وحساب مقاومة الحماية"],["1.6","تقسيم الجهد + Pull-up/down"],
+      ["1.7","المكثفات والديودات والترانزستور"],["1.8","البريدبورد وقراءة الداتاشيت"]]},
+    {unit:"🔋 الوحدة 2 — التغذية والطاقة",lessons:[
+      ["2.1","مصادر الطاقة (بطاريات/أدابتر/USB)"],["2.2","منظمات الجهد (7805/LM2596/AMS1117)"],
+      ["2.3","حساب الاستهلاك وزمن التشغيل (mAh)"],["2.4","أمان الطاقة (فيوز وحماية القطبية)"],
+      ["2.5","بناء مصدر طاقة 5V منظّم"],["2.6","اختبار المصدر تحت حمل"]]}]},
+  {day:2,title:"البرمجة",meta:"الوحدة 3 · 9 دروس · يوم أخف",goal:"تقدر تكتب كود Arduino بنفسك. طبّق الأكواد فعلاً لو معاك بورد.",groups:[
+    {unit:"💻 الوحدة 3 — برمجة Arduino",lessons:[
+      ["3.1","تنصيب IDE وأول رفع (Blink)"],["3.2","بنية الكود (setup/loop) و Serial"],
+      ["3.3","المتغيرات وأنواع البيانات"],["3.4","الشروط (if/switch) والحلقات"],
+      ["3.5","الدوال وتنظيم الكود"],["3.6","المصفوفات والنصوص"],
+      ["3.7","digitalWrite و digitalRead"],["3.8","analogRead و analogWrite (PWM)"],
+      ["3.9","millis() بدل delay()"]]}]},
+  {day:3,title:"الحساسات والمحركات",meta:"الوحدة 4 + 5 · 13 درس",goal:"توصّل وتقرا أي حساس، وتشغّل أي موتور صح.",groups:[
+    {unit:"📡 الوحدة 4 — الحساسات",lessons:[
+      ["4.1","أنواع الحساسات (رقمي/تناظري)"],["4.2","حساس المسافة HC-SR04"],
+      ["4.3","حساس الخط IR"],["4.4","حساس الحرارة LM35 والإضاءة LDR"],
+      ["4.5","حساس الحركة PIR"],["4.6","تنعيم القراءات (filtering)"],
+      ["4.7","قراءة حساس عبر I2C (BMP280)"]]},
+    {unit:"⚙️ الوحدة 5 — المحركات",lessons:[
+      ["5.1","ليه مينفعش تشغّل موتور مباشرة (Back-EMF)"],["5.2","الترانزستور والـ MOSFET كمفتاح"],
+      ["5.3","موتور DC عبر درايفر L298N"],["5.4","السيرفو SG90 والتحكم في الزاوية"],
+      ["5.5","الموتور الستيبر"],["5.6","الريليه للأحمال الكبيرة"]]}]},
+  {day:4,title:"الميكانيكا + بداية التحكم",meta:"الوحدة 6 + 7 (جزء) · 9 دروس",goal:"تفهم ميكانيكا الروبوت وتبدأ منطق التحكم.",groups:[
+    {unit:"🔧 الوحدة 6 — التأسيس الميكانيكي",lessons:[
+      ["6.1","القوة والعزم (Torque)"],["6.2","الحركة الخطية والدورانية"],
+      ["6.3","مراكز الثقل والاتزان"],["6.4","التروس ونسب التروس"],
+      ["6.5","العجل وأنماط الحركة"],["6.6","المواد والتصنيع و CAD"]]},
+    {unit:"🧠 الوحدة 7 — المنطق والتحكم (1)",lessons:[
+      ["7.1","مفهوم State Machine"],["7.2","تطبيق الحالات على الروبوت"],
+      ["7.3","التحكم: On/Off مقابل Proportional"]]}]},
+  {day:5,title:"PID + ESP32",meta:"الوحدة 7 (باقي) + 8 · 9 دروس · الختام",goal:"تتقن PID وتخلّص الكورس بالـ ESP32 والاتصال.",groups:[
+    {unit:"🎛️ الوحدة 7 — المنطق والتحكم (2)",lessons:[
+      ["7.4","مقدمة PID (Kp/Ki/Kd)"],["7.5","ضبط PID عمليًا على موتور"],
+      ["7.6","حفظ الإعدادات في EEPROM"]]},
+    {unit:"📶 الوحدة 8 — ESP32 والاتصال",lessons:[
+      ["8.1","تعريف ESP32 والفرق عن Arduino"],["8.2","تنصيب ESP32 في الـ IDE"],
+      ["8.3","أساسيات WiFi (خادم ويب)"],["8.4","أساسيات Bluetooth (BLE)"],
+      ["8.5","بروتوكولات I2C و SPI و UART"],["8.6","مشروع: روبوت متحكَّم عبر WiFi"]]}]}
+];
+
+const KEY="robotics_5day_progress_v1";
+let done=JSON.parse(localStorage.getItem(KEY)||"{}");
+const allLessons=PLAN.flatMap(d=>d.groups.flatMap(g=>g.lessons.map(l=>l[0])));
+const TOTAL=allLessons.length;
+
+function save(){localStorage.setItem(KEY,JSON.stringify(done))}
+function dayLessons(d){return d.groups.flatMap(g=>g.lessons.map(l=>l[0]))}
+function dayDoneCount(d){return dayLessons(d).filter(id=>done[id]).length}
+
+function render(){
+  const wrap=document.getElementById('days');
+  wrap.innerHTML='';
+  PLAN.forEach((d,di)=>{
+    const dl=dayLessons(d), dc=dayDoneCount(d), full=dc===dl.length;
+    const card=document.createElement('div');
+    card.className='day'+(full?' done':'');
+    card.id='day'+d.day;
+    let groupsHtml='';
+    d.groups.forEach(g=>{
+      groupsHtml+=`<div class="unit-label">${g.unit}</div>`;
+      g.lessons.forEach(([id,txt])=>{
+        const ck=done[id]?'checked':'';
+        groupsHtml+=`<div class="lesson ${ck}" data-id="${id}" onclick="toggle('${id}')">
+          <div class="cbox">${done[id]?'✓':''}</div>
+          <span class="lesson-id">${id}</span>
+          <span class="lesson-txt">${txt}</span>
+        </div>`;
+      });
+    });
+    card.innerHTML=`
+      <div class="day-head" onclick="toggleDay(${d.day})">
+        <div class="day-num">${full?'✓':d.day}</div>
+        <div class="day-info">
+          <h3>اليوم ${d.day} — ${d.title}</h3>
+          <div class="meta">${d.meta}</div>
+        </div>
+        <div class="day-progress"><b>${dc}/${dl.length}</b>درس</div>
+        <div class="chevron">▾</div>
+      </div>
+      <div class="day-body" id="body${d.day}">
+        <div class="day-inner">
+          <div class="goal">✅ <b>هدف اليوم:</b> ${d.goal}</div>
+          ${groupsHtml}
+        </div>
+      </div>`;
+    wrap.appendChild(card);
+  });
+  updateOverall();
+}
+
+function toggleDay(day){
+  const card=document.getElementById('day'+day);
+  const body=document.getElementById('body'+day);
+  const open=card.classList.toggle('open');
+  body.style.maxHeight=open?body.scrollHeight+'px':'0';
+}
+function toggle(id){
+  done[id]=!done[id];
+  if(!done[id])delete done[id];
+  save();
+  // re-render keeping open days
+  const openDays=[...document.querySelectorAll('.day.open')].map(c=>c.id);
+  render();
+  openDays.forEach(cid=>{
+    const day=+cid.replace('day','');
+    toggleDay(day);
+  });
+  const total=Object.keys(done).length;
+  if(total===TOTAL)setTimeout(()=>document.getElementById('celebrate').classList.add('show'),300);
+}
+function updateOverall(){
+  const total=Object.keys(done).filter(k=>allLessons.includes(k)).length;
+  const pct=Math.round(total/TOTAL*100);
+  document.getElementById('pct').textContent=pct+'%';
+  document.getElementById('barFill').style.width=pct+'%';
+  document.getElementById('sub').textContent=`${total} من ${TOTAL} درس`;
+}
+function resetAll(){
+  if(confirm('متأكد عايز تصفّر كل تقدّمك؟')){done={};save();render();}
+}
+render();
+// open first incomplete day by default
+const firstOpen=PLAN.find(d=>dayDoneCount(d)<dayLessons(d).length)||PLAN[0];
+toggleDay(firstOpen.day);
+</script>
+</body>
+</html>
